@@ -1,4 +1,5 @@
-- [ ] Fork repository
+# Tasks
+- [x] Fork repository
 - [ ] Exercise 17.2.2 (improved Euler)
 - [ ] Exercice 17.4.1 (implicit Euler, crank nicolson)
 - [ ] Exercise 18.5/18.6 (autodiff)
@@ -6,7 +7,7 @@
 - [ ] Exercise 20.6 (embedded time stepper)
 - [ ] Exercise 21.6-8 (mechanical systems)
 - [ ] Documentation for finished repsitory
-- [ ] github pages running
+- [x] github pages running
 
 # Documentation
  - see 4. documentation
