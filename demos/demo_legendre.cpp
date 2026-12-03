@@ -34,7 +34,7 @@ int main() {
 
     outfile << x;
     for (int k = 0; k <= order; ++k) {
-      outfile  << " " << P[k].value() << " " << P[k].deriv()[0];
+      outfile << " " << P[k].value() << " " << P[k].deriv()[0];
     }
     outfile << "\n";
   }

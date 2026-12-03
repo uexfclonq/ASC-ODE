@@ -10,6 +10,7 @@ def main():
     fig1, ax1 = plt.subplots()
     fig2, ax2 = plt.subplots()
 
+    # Plot Legendre polynomials
     for i in range(1, ys.shape[1] + 1, 2):
         ax1.plot(x, ys[:, i], label=f"P_{i-1}(x)")
 
@@ -22,6 +23,7 @@ def main():
     fig1.tight_layout()
     fig1.savefig("demos/legendre.png", dpi=150)
 
+    # Plot derivatives
     for i in range(2, ys.shape[1], 2):
         ax2.plot(x, ys[:, i], label=f"P_{i-1}'(x)")
 
