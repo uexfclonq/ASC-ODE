@@ -91,12 +91,34 @@ AutoDiff<N, T> operator-(const AutoDiff<N, T> &a) {
   return result;
 }
 
+template <size_t N, typename T = double>
+auto operator-(T a, const AutoDiff<N, T> &b) {
+  return AutoDiff<N, T>(a) - b;
+}
+
+template <size_t N, typename T = double>
+AutoDiff<N, T> operator-(const AutoDiff<N, T> &a, const AutoDiff<N, T> &b) {
+  AutoDiff<N, T> result(a.value() - b.value());
+  for (size_t i = 0; i < N; ++i)
+    result.deriv()[i] = a.deriv()[i] - b.deriv()[i];
+  return result;
+}
+
 // product rule
 template <size_t N, typename T = double>
 AutoDiff<N, T> operator*(const AutoDiff<N, T> &a, const AutoDiff<N, T> &b) {
   AutoDiff<N, T> result(a.value() * b.value());
   for (size_t i = 0; i < N; i++)
     result.deriv()[i] = a.deriv()[i] * b.value() + a.value() * b.deriv()[i];
+  return result;
+}
+
+template <size_t N, typename T = double>
+AutoDiff<N, T> operator/(const AutoDiff<N, T> &a, const AutoDiff<N, T> &b) {
+  AutoDiff<N, T> result(a.value() / b.value());
+  for (size_t i = 0; i < N; i++)
+    result.deriv()[i] = (a.deriv()[i] * b.value() - a.value() * b.deriv()[i]) /
+                        (b.value() * b.value());
   return result;
 }
 
@@ -110,16 +132,48 @@ auto operator*(const AutoDiff<N, T> &a, T b) {
   return a * AutoDiff<N, T>(b);
 }
 
+template <size_t N, typename T = double>
+auto operator/(const AutoDiff<N, T> &a, T b) {
+  return a * AutoDiff<N, T>(1.0 / b);
+}
+
 // sin and cos of doubles must still be found next to the AutoDiff versions
 using std::cos;
 using std::sin;
 
-// chain rule
+// sin
 template <size_t N, typename T = double>
 AutoDiff<N, T> sin(const AutoDiff<N, T> &a) {
   AutoDiff<N, T> result(sin(a.value()));
   for (size_t i = 0; i < N; i++)
     result.deriv()[i] = cos(a.value()) * a.deriv()[i];
+  return result;
+}
+
+// cos
+template <size_t N, typename T = double>
+AutoDiff<N, T> cos(const AutoDiff<N, T> &a) {
+  AutoDiff<N, T> result(cos(a.value()));
+  for (size_t i = 0; i < N; i++)
+    result.deriv()[i] = -sin(a.value()) * a.deriv()[i];
+  return result;
+}
+
+// log
+template <size_t N, typename T = double>
+AutoDiff<N, T> log(const AutoDiff<N, T> &a) {
+  AutoDiff<N, T> result(log(a.value()));
+  for (size_t i = 0; i < N; i++)
+    result.deriv()[i] = (1.0 / a.value()) * a.deriv()[i];
+  return result;
+}
+
+// exp
+template <size_t N, typename T = double>
+AutoDiff<N, T> exp(const AutoDiff<N, T> &a) {
+  AutoDiff<N, T> result(exp(a.value()));
+  for (size_t i = 0; i < N; i++)
+    result.deriv()[i] = exp(a.value()) * a.deriv()[i];
   return result;
 }
 
