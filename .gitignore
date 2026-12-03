@@ -38,3 +38,4 @@ build
 
 docs/_build
 demos/output*.txt
+compile_commands.json
