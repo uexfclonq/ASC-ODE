@@ -9,6 +9,7 @@
 - [ ] Exercise 20.6 (embedded time stepper)
 - [ ] Exercise 21.6-8 (mechanical systems)
 - [ ] Documentation for finished repsitory
+- [ ] Email prof the github link
 
 # Documentation
  - task: create a documentation for the package

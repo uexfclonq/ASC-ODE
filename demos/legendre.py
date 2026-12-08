@@ -21,7 +21,7 @@ def main():
         ax1.legend()
     ax1.grid(True, alpha=0.3)
     fig1.tight_layout()
-    fig1.savefig("demos/legendre.png", dpi=150)
+    fig1.savefig("docs/pictures/legendre.png", dpi=150)
 
     # Plot derivatives
     for i in range(2, ys.shape[1], 2):
@@ -34,7 +34,7 @@ def main():
         ax2.legend()
     ax2.grid(True, alpha=0.3)
     fig2.tight_layout()
-    fig2.savefig("demos/legendre_derivatives.png", dpi=150)
+    fig2.savefig("docs/pictures/legendre_derivatives.png", dpi=150)
 
 
 if __name__ == "__main__":
