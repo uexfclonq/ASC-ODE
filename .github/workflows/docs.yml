@@ -40,11 +40,12 @@ jobs:
       - name: Install Jupyter Book
         run: npm install -g jupyter-book
       - name: Build HTML
+        working-directory: docs
         run: jupyter-book build --html --strict
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: './docs/_build/html'
+          path: 'docs/_build/html'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
