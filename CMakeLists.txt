@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(ASC_ode)
 
+find_package(pybind11 REQUIRED)
+
 set (CMAKE_CXX_STANDARD 20)
 
 
