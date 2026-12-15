@@ -46,7 +46,9 @@ ad.deriv()[i]; // partial derivative i
 
 ## Demo
 
-A demonstration for the Autodiff class can be found in `demos/demo_legendre.cpp`. A separate function computes the legendre polynomials in a form that can be used by the autodiff function. The legendre polynomials and their derivates then get evaluated between -1 and 1. A small python script (`demos/legendre.py`) then plots the values.
+A few small examples are implemented in `demos/demo_autodiff.cpp`.
+
+A concrete demonstration for the can be found in `demos/demo_legendre.cpp`. A separate function computes the legendre polynomials in a form that can be used by the autodiff function. The legendre polynomials and their derivates then get evaluated between -1 and 1. A small python script (`demos/legendre.py`) then plots the values.
 
 ```{image} pictures/legendre.png
 :width: 50%
