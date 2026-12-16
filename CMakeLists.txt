@@ -29,4 +29,21 @@ foreach (demo rk_tableaus rk_convergence rk_gausspoints rk_compare)
   add_executable (${demo} demos/${demo}.cpp)
   target_link_libraries (${demo} PUBLIC nanoblas)
 endforeach()
+# RC circuit demo (exercise 17.4.1)
+add_executable (test_rc demos/test_rc.cpp)
+target_link_libraries (test_rc PUBLIC nanoblas)
 
+# Catch2 automated convergence test (exercise 17.4.1)
+include(FetchContent)
+FetchContent_Declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+  GIT_TAG        v3.5.2
+)
+FetchContent_MakeAvailable(Catch2)
+
+add_executable (test_convergence demos/test_convergence.cpp)
+target_link_libraries (test_convergence PUBLIC nanoblas PRIVATE Catch2::Catch2WithMain)
+
+enable_testing()
+add_test(NAME ConvergenceTest COMMAND test_convergence)
