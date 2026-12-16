@@ -206,17 +206,88 @@ public:
 
   virtual void evaluateDeriv(VectorView<double> x,
                              MatrixView<double> df) const override {
-    // numerical differentiation, the exact derivative is an exercise
-    double eps = 1e-8;
-    Vector<> xl(dimX()), xr(dimX()), fl(dimF()), fr(dimF());
-    for (size_t i = 0; i < dimX(); i++) {
-      xl = x;
-      xl(i) -= eps;
-      xr = x;
-      xr(i) += eps;
-      evaluate(xl, fl);
-      evaluate(xr, fr);
-      df.col(i) = 1 / (2 * eps) * (fr - fl);
+    df = 0.0;
+
+    auto xmat = x.asMatrix(mss.masses().size(), D);
+
+    for (auto spring : mss.springs()) {
+      auto [c1, c2] = spring.connectors;
+      Vec<D> p1, p2;
+      if (c1.type == Connector::FIX)
+        p1 = mss.fixes()[c1.nr].pos;
+      else
+        p1 = xmat.row(c1.nr);
+      if (c2.type == Connector::FIX)
+        p2 = mss.fixes()[c2.nr].pos;
+      else
+        p2 = xmat.row(c2.nr);
+
+      Vec<D> d = p2 - p1;
+      double r = norm(d);
+      Vec<D> n;
+      for (size_t a = 0; a < D; a++)
+        n(a) = d(a) / r;
+
+      for (size_t a = 0; a < D; a++)
+        for (size_t b = 0; b < D; b) {
+          double hessian = spring.stiffness *
+              (n(a) * n(b) +
+               (r - spring.length) / r *
+                   ((a == b ? 1.0 : 0.0) - n(a) * n(b)));
+
+          if (c1.type == Connector::MASS)
+            df(c1.nr * D + a, c1.nr * D + b) -=
+                hessian / mss.masses()[c1.nr].mass;
+          if (c2.type == Connector::MASS)
+            df(c2.nr * D + a, c2.nr * D + b) -=
+                hessian / mss.masses()[c2.nr].mass;
+
+          if (c1.type == Connector::MASS && c2.type == Connector::MASS) {
+            df(c1.nr * D + a, c2.nr * D + b) +=
+                hessian / mss.masses()[c1.nr].mass;
+            df(c2.nr * D + a, c1.nr * D + b) +=
+                hessian / mss.masses()[c2.nr].mass;
+          }
+        }
+    }
+
+    for (auto constraint : mss.constraints()) {
+      auto [c1, c2] = constraint.connectors;
+      Vec<D> p1, p2;
+      if (c1.type == Connector::FIX)
+        p1 = mss.fixes()[c1.nr].pos;
+      else
+        p1 = xmat.row(c1.nr);
+      if (c2.type == Connector::FIX)
+        p2 = mss.fixes()[c2.nr].pos;
+      else
+        p2 = xmat.row(c2.nr);
+
+      Vec<D> d = p2 - p1;
+      double r = norm(d);
+      Vec<D> n;
+      for (size_t a = 0; a < D; a++)
+        n(a) = d(a) / r;
+
+      for (size_t a = 0; a < D; a++)
+        for (size_t b = 0; b < D; b) {
+          double hessian = constraint.lagrangeParameter / r *
+                           ((a == b ? 1.0 : 0.0) - n(a) * n(b));
+
+          if (c1.type == Connector::MASS)
+            df(c1.nr * D + a, c1.nr * D + b) +=
+                hessian / mss.masses()[c1.nr].mass;
+          if (c2.type == Connector::MASS)
+            df(c2.nr * D + a, c2.nr * D + b) +=
+                hessian / mss.masses()[c2.nr].mass;
+
+          if (c1.type == Connector::MASS && c2.type == Connector::MASS) {
+            df(c1.nr * D + a, c2.nr * D + b) -=
+                hessian / mss.masses()[c1.nr].mass;
+            df(c2.nr * D + a, c1.nr * D + b) -=
+                hessian / mss.masses()[c2.nr].mass;
+          }
+        }
     }
   }
 };

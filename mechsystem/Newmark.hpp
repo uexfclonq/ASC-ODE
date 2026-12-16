@@ -14,6 +14,30 @@ namespace ASC_ode
   // Newmark method for  mass(x'') = rhs(x).
   // The unknown in every step is the new acceleration, the new position and
   // velocity are expressions of the function algebra in it.
+  inline void SolveODE_Verlet(double tend, int steps,
+                             VectorView<double> x, VectorView<double> dx,
+                             std::shared_ptr<NonlinearFunction> rhs,
+                             std::function<void(double, VectorView<double>)> callback = nullptr)
+  {
+    double dt = tend / steps;
+    Vector<> acceleration(x.size());
+    Vector<> nextAcceleration(x.size());
+
+    rhs->evaluate(x, acceleration);
+
+    double t = 0;
+    for (int i = 0; i < steps; i++)
+      {
+        x += dt * dx + 0.5 * dt * dt * acceleration;
+        rhs->evaluate(x, nextAcceleration);
+        dx += 0.5 * dt * (acceleration + nextAcceleration);
+        acceleration = nextAcceleration;
+
+        t += dt;
+        if (callback) callback(t, x);
+      }
+  }
+
   inline void SolveODE_Newmark(double tend, int steps,
                                VectorView<double> x, VectorView<double> dx,
                                std::shared_ptr<NonlinearFunction> rhs,

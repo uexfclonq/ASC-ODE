@@ -133,6 +133,17 @@ PYBIND11_MODULE(mass_spring, m) {
                  std::vector<double>(ddx), std::vector<double>(lagrangeParameters));
            })
 
+      .def("simulateVerlet", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
+        Vector<> x(3 * mss.masses().size());
+        Vector<> dx(3 * mss.masses().size());
+        Vector<> ddx(3 * mss.masses().size());
+        mss.getState(x, dx, ddx);
+
+        auto mss_func = std::make_shared<MSS_Function<3>>(mss);
+        SolveODE_Verlet(tend, steps, x, dx, mss_func);
+
+        mss.setState(x, dx, ddx);
+      })
       .def("simulate", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
         Vector<> x(3 * mss.masses().size());
         Vector<> dx(3 * mss.masses().size());
