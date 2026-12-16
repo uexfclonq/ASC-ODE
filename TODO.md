@@ -5,7 +5,7 @@
 - [ ] Exercice 17.4.1 (implicit Euler, crank nicolson)
 - [ ] Exercise 18.5 (Legendre): code finished
 - [ ] Exercise 18.6 (pendulum)
-- [ ] Exercise 19.5 (runge-kutta)
+- [x] Exercise 19.5 (runge-kutta)
 - [ ] Exercise 20.6 (embedded time stepper)
 - [ ] Exercise 21.6-8 (mechanical systems)
 - [ ] Documentation for finished repsitory
