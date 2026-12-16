@@ -24,4 +24,9 @@ target_link_libraries (test_pendulum PUBLIC nanoblas)
 add_executable (demo_legendre demos/demo_legendre.cpp)
 target_link_libraries (demo_legendre PUBLIC nanoblas)
 
+# Runge-Kutta methods (exercise 19.5)
+foreach (demo rk_tableaus rk_convergence rk_gausspoints rk_compare)
+  add_executable (${demo} demos/${demo}.cpp)
+  target_link_libraries (${demo} PUBLIC nanoblas)
+endforeach()
 
