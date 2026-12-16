@@ -8,6 +8,21 @@
 
 namespace py = pybind11;
 
+void simulateAlpha(MassSpringSystem<3> &mss, double tend, size_t steps) {
+  size_t massDim = mss.massStateSize();
+  size_t dim = mss.augmentedStateSize();
+  Vector<> x(dim);
+  Vector<> dx(dim);
+  Vector<> ddx(dim);
+  mss.getAugmentedState(x, dx, ddx);
+
+  auto mss_func = std::make_shared<MSS_Function<3>>(mss);
+  auto mass = std::make_shared<Projector>(dim, 0, massDim);
+  SolveODE_Alpha(tend, steps, 0.8, x, dx, ddx, mss_func, mass);
+
+  mss.setAugmentedState(x, dx, ddx);
+}
+
 PYBIND11_MAKE_OPAQUE(std::vector<Mass<3>>);
 PYBIND11_MAKE_OPAQUE(std::vector<Fix<3>>);
 PYBIND11_MAKE_OPAQUE(std::vector<Spring>);
@@ -27,6 +42,9 @@ PYBIND11_MODULE(mass_spring, m) {
     return Mass<2>{m, {p[0], p[1]}};
   });
 
+  m.def("Mass", [](double m, std::array<double, 2> p, std::array<double, 2> v) {
+    return Mass<2>{m, {p[0], p[1]}, {v[0], v[1]}};
+  });
   py::class_<Mass<3>>(m, "Mass3d")
       .def_property(
           "mass", [](Mass<3> &m) { return m.mass; },
@@ -36,6 +54,9 @@ PYBIND11_MODULE(mass_spring, m) {
 
   m.def("Mass", [](double m, std::array<double, 3> p) {
     return Mass<3>{m, {p[0], p[1], p[2]}};
+  });
+  m.def("Mass", [](double m, std::array<double, 3> p, std::array<double, 3> v) {
+    return Mass<3>{m, {p[0], p[1], p[2]}, {v[0], v[1], v[2]}};
   });
 
   py::class_<Fix<2>>(m, "Fix2d").def_property_readonly("pos", [](Fix<2> &f) {
@@ -134,9 +155,14 @@ PYBIND11_MODULE(mass_spring, m) {
            })
 
       .def("simulateVerlet", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
-        Vector<> x(3 * mss.masses().size());
-        Vector<> dx(3 * mss.masses().size());
-        Vector<> ddx(3 * mss.masses().size());
+             if (!mss.constraints().empty()) {
+               simulateAlpha(mss, tend, steps);
+               return;
+             }
+
+             Vector<> x(3 * mss.masses().size());
+             Vector<> dx(3 * mss.masses().size());
+             Vector<> ddx(3 * mss.masses().size());
         mss.getState(x, dx, ddx);
 
         auto mss_func = std::make_shared<MSS_Function<3>>(mss);
@@ -144,18 +170,8 @@ PYBIND11_MODULE(mass_spring, m) {
 
         mss.setState(x, dx, ddx);
       })
+
       .def("simulate", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
-        Vector<> x(3 * mss.masses().size());
-        Vector<> dx(3 * mss.masses().size());
-        Vector<> ddx(3 * mss.masses().size());
-        Vector<> lagrangeParameters(mss.constraints().size());
-        mss.getState(x, dx, ddx, lagrangeParameters);
-
-        auto mss_func = std::make_shared<MSS_Function<3>>(mss);
-        auto mass = std::make_shared<IdentityFunction>(x.size());
-
-        SolveODE_Alpha(tend, steps, 0.8, x, dx, ddx, mss_func, mass);
-
-        mss.setState(x, dx, ddx, lagrangeParameters);
+        simulateAlpha(mss, tend, steps);
       });
 }
