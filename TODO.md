@@ -1,14 +1,14 @@
 # Tasks
 - [x] Fork repository
 - [x] github pages running
-- [ ] Exercise 17.2.2 (improved Euler)
-- [ ] Exercice 17.4.1 (implicit Euler, crank nicolson)
-- [ ] Exercise 18.5 (Legendre): code finished
-- [ ] Exercise 18.6 (pendulum)
-- [x] Exercise 19.5 (runge-kutta)
-- [ ] Exercise 20.6 (embedded time stepper)
-- [ ] Exercise 21.6-8 (mechanical systems)
-- [ ] Documentation for finished repsitory
+- [x] Exercise 17.2.2 (improved Euler)
+- [x] Exercise 17.4.1 (implicit Euler, Crank-Nicolson)
+- [x] Exercise 18.5 (Legendre)
+- [x] Exercise 18.6 (pendulum)
+- [x] Exercise 19.5 (Runge-Kutta)
+- [x] Exercise 20.6 (embedded time stepper)
+- [x] Exercise 21.6-8 (mechanical systems)
+- [x] Documentation for finished repository
 - [ ] Email prof the github link
 
 # Documentation
