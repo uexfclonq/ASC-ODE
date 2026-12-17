@@ -103,6 +103,26 @@ The script plots the mass trajectories in the \(xz\) plane. Other structures
 can be simulated by passing their setup function to `simulate`, for example
 `simulate(setup_spinning_top, 5, 500)`.
 
+The following figure shows each setup over a short simulation. Gravity-driven
+systems are projected into the \(xz\) plane; the spinning top is shown in the
+\(xy\) plane so its rotation is visible. The top and crane use different
+durations to show their motion clearly.
+
+```{image} pictures/mechanical_setup_trajectories.png
+:alt: Trajectories of masses in six mechanical setups
+:width: 100%
+:align: center
+```
+
+In the spring double-pendulum and chain, gravity stretches the springs and
+the masses move differently as the connected system responds. The constrained
+double pendulum instead moves along linked arcs while maintaining both fixed
+lengths; the single constrained pendulum follows a circular arc. In the
+spinning top, the three masses rotate around the center while preserving the
+triangular shape. The crane-like structure has much stiffer beams, so its
+trajectories show only small deflections and vibrations around the initial
+shape.
+
 ## Energy and stability exercises
 
 `mechsystem/exercise_mechanics.py` runs the numerical comparisons and plots
@@ -118,7 +138,30 @@ fixed-end spring chain with Störmer-Verlet, computes the eigenvalues of its
 linearized stiffness matrix, and compares the predicted stability limit
 \(\tau_{\max}=2/\sqrt{\lambda_{\max}}\) with a numerically measured limit.
 
+The energy plot shows the long-time behavior of the four methods:
+
+```{image} pictures/mechanical_pendulum_energy.png
+:alt: Pendulum energy over 1000 periods for four time-stepping methods
+:width: 80%
+:align: center
+```
+
+For the chain used in the example, the predicted and measured Verlet
+stability limits agree:
+
+```{image} pictures/mechanical_verlet_stability.png
+:alt: Predicted and measured Störmer-Verlet stability limits for a spring chain
+:width: 80%
+:align: center
+```
+
 Finally, it plots the squared-distance constraint \(c(x)\) and the Lagrange
 multiplier for the constrained pendulum for \(\rho^\infty=1\) and
 \(\rho^\infty=0.8\). The constraint should remain close to zero in both
 cases; the multiplier is more strongly damped for \(\rho^\infty=0.8\).
+
+```{image} pictures/mechanical_pendulum_constraint.png
+:alt: Constraint residual and Lagrange multiplier for two generalized-alpha parameters
+:width: 80%
+:align: center
+```

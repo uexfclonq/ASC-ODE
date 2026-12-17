@@ -80,7 +80,7 @@ def setup_crane():
         point_a = mss[connector_a].pos
         point_b = mss[connector_b].pos
         length = math.sqrt(sum((point_a[i] - point_b[i])**2 for i in range(3)))
-        mss.add(Spring(length, 100, (connector_a, connector_b)))
+        mss.add(Spring(length, 10_000, (connector_a, connector_b)))
 
     add_beam(upper_root, upper_nodes[0])
     add_beam(lower_root, lower_nodes[0])

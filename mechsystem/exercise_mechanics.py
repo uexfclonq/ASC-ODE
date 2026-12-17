@@ -185,6 +185,16 @@ def chain_verlet_stability():
     print(f"Predicted Verlet limit: {predicted_step:.9f}")
     print(f"Measured Verlet limit:  {low:.9f}")
     print(f"Relative difference:    {(low - predicted_step) / predicted_step:.3%}")
+    fig, ax = plt.subplots()
+    ax.bar(
+        ["eigenvalue prediction", "measured"],
+        [predicted_step, low],
+        color=["tab:blue", "tab:orange"],
+    )
+    ax.set_ylabel("maximum stable time step")
+    ax.set_title("Störmer-Verlet stability limit for the spring chain")
+    ax.grid(axis="y")
+    fig.tight_layout()
     return predicted_step, low
 
 
