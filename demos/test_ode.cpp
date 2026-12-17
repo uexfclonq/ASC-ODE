@@ -9,9 +9,9 @@
 #include <nonlinfunc.hpp>
 #include <timestepper.hpp>
 
-// Uncomment if your repository uses these namespaces:
-// using namespace ASC_ode;
-// using namespace nanoblas;
+
+using namespace ASC_ode;
+using namespace nanoblas;
 
 class MassSpring : public NonlinearFunction
 {
