@@ -9,8 +9,8 @@
 #include <nonlinfunc.hpp>
 #include <timestepper.hpp>
 
-// using namespace ASC_ode;
-// using namespace nanoblas;
+ using namespace ASC_ode;
+ using namespace nanoblas;
 
 class RCCircuit : public NonlinearFunction
 {
