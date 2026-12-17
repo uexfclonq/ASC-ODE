@@ -11,7 +11,7 @@ project:
     - file: timestepper.md
     - file: autodiff.md
     - file: rungekutta.md
-    - file: adaptative.md
+    - file: adaptive.md
     - file: mass_spring.md
 
 site:
