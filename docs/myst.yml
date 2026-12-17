@@ -4,7 +4,10 @@ project:
   title: ASC-ODE
   description: A C++ library for solving ordinary differential equations
   authors:
-    - name: Ali Kazemian, Sacha Dubois, Arthur Latrasse, Hannes Mattern # put your names here
+    - name: Ali Kazemian
+    - name: Sacha Dubois
+    - name: Arthur Latrasse
+    - name: Hannes Mattern
   github: https://github.com/uexfclonq/ASC-ODE   # change to your fork
   toc:
     - file: intro.md
