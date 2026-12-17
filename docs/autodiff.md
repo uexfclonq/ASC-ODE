@@ -60,3 +60,28 @@ A concrete demonstration for the can be found in `demos/demo_legendre.cpp`. A se
 :align: center
 ```
 
+### Pendulum example
+
+`demos/test_pendulum.cpp` defines the pendulum right-hand side and uses
+`AutoDiff<2>` to compute its Jacobian. Run the demo from the build directory
+and plot its output with:
+
+```sh
+cd build
+./test_pendulum
+python ../demos/plot_pendulum.py
+```
+
+The script reads `output_test_pendulum.txt` and saves the time histories and
+phase portrait to `docs/pictures/autodiff_pendulum.png`. The run starts at
+θ = 0.1 rad and reaches θ ≈ -11.84 rad and ω ≈ -7.01 rad/s at t = 10 s.
+The growing oscillation amplitude is explicit Euler's numerical energy drift
+at this step size, not a physical feature of the undamped pendulum. Explicit
+Euler uses the right-hand side values directly, so this trajectory illustrates
+the integration method; it does not exercise the Jacobian computed by
+`evaluateDeriv`.
+
+```{image} pictures/autodiff_pendulum.png
+:width: 75%
+:align: center
+```
