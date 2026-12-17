@@ -58,12 +58,40 @@ def setup_spinning_top():
     mss = MassSpringSystem3d()
     mss.gravity = (0,0,0)
 
-    mA = mss.add (Mass(1, (1,0,0), (0,0,1)))
-    mB = mss.add (Mass(1, (0,0,0), (0,0,0)))
-    mC = mss.add (Mass(1, (-1,0,0), (0,0,-1)))
-    mss.add (DistanceConstraint(1, (mA, mB)) )
-    mss.add (DistanceConstraint(1, (mB, mC)) )
+    mA = mss.add (Mass(1, (1,0,0), (0,1,0)))
+    mB = mss.add (Mass(1, (-0.5,math.sqrt(3)/2,0), (-math.sqrt(3)/2,-0.5,0)))
+    mC = mss.add (Mass(1, (-0.5,-math.sqrt(3)/2,0), (math.sqrt(3)/2,-0.5,0)))
+    mss.add (DistanceConstraint(math.sqrt(3), (mA, mB)) )
+    mss.add (DistanceConstraint(math.sqrt(3), (mB, mC)) )
+    mss.add (DistanceConstraint(math.sqrt(3), (mC, mA)) )
 
+    return mss
+
+def setup_crane():
+    mss = MassSpringSystem3d()
+    mss.gravity = (0,0,-9.81)
+
+    upper_root = mss.add(Fix((0,0,2)))
+    lower_root = mss.add(Fix((0,0,0)))
+    upper_nodes = [mss.add(Mass(1, (i,0,2))) for i in range(1,4)]
+    lower_nodes = [mss.add(Mass(1, (i,0,2 - 2*i/3))) for i in range(1,4)]
+
+    def add_beam(connector_a, connector_b):
+        point_a = mss[connector_a].pos
+        point_b = mss[connector_b].pos
+        length = math.sqrt(sum((point_a[i] - point_b[i])**2 for i in range(3)))
+        mss.add(Spring(length, 100, (connector_a, connector_b)))
+
+    add_beam(upper_root, upper_nodes[0])
+    add_beam(lower_root, lower_nodes[0])
+    for i in range(2):
+        add_beam(upper_nodes[i], upper_nodes[i + 1])
+        add_beam(lower_nodes[i], lower_nodes[i + 1])
+    for i in range(3):
+        upper_left = upper_root if i == 0 else upper_nodes[i - 1]
+        lower_left = lower_root if i == 0 else lower_nodes[i - 1]
+        add_beam(upper_left, lower_nodes[i])
+        add_beam(lower_left, upper_nodes[i])
 
     return mss
 
@@ -90,4 +118,5 @@ def simulate(setup, time, steps):
     plt.show()
 
 
-simulate(setup_crane, 5, 500)
+if __name__ == "__main__":
+    simulate(setup_crane, 5, 500)

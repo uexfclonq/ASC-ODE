@@ -8,7 +8,8 @@
 
 namespace py = pybind11;
 
-void simulateAlpha(MassSpringSystem<3> &mss, double tend, size_t steps) {
+void simulateAlpha(MassSpringSystem<3> &mss, double tend, size_t steps,
+                   double rhoinf = 0.8) {
   size_t massDim = mss.massStateSize();
   size_t dim = mss.augmentedStateSize();
   Vector<> x(dim);
@@ -18,7 +19,7 @@ void simulateAlpha(MassSpringSystem<3> &mss, double tend, size_t steps) {
 
   auto mss_func = std::make_shared<MSS_Function<3>>(mss);
   auto mass = std::make_shared<Projector>(dim, 0, massDim);
-  SolveODE_Alpha(tend, steps, 0.8, x, dx, ddx, mss_func, mass);
+  SolveODE_Alpha(tend, steps, rhoinf, x, dx, ddx, mss_func, mass);
 
   mss.setAugmentedState(x, dx, ddx);
 }
@@ -153,6 +154,13 @@ PYBIND11_MODULE(mass_spring, m) {
                  std::vector<double>(x), std::vector<double>(dx),
                  std::vector<double>(ddx), std::vector<double>(lagrangeParameters));
            })
+      .def("getConstraintMultipliers", [](MassSpringSystem<3> &mss) {
+        std::vector<double> lagrangeParameters;
+        lagrangeParameters.reserve(mss.constraints().size());
+        for (const auto &constraint : mss.constraints())
+          lagrangeParameters.push_back(constraint.lagrangeParameter);
+        return lagrangeParameters;
+      })
 
       .def("simulateVerlet", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
              if (!mss.constraints().empty()) {
@@ -171,7 +179,8 @@ PYBIND11_MODULE(mass_spring, m) {
         mss.setState(x, dx, ddx);
       })
 
-      .def("simulate", [](MassSpringSystem<3> &mss, double tend, size_t steps) {
-        simulateAlpha(mss, tend, steps);
-      });
+      .def("simulate",
+           [](MassSpringSystem<3> &mss, double tend, size_t steps,
+              double rhoinf) { simulateAlpha(mss, tend, steps, rhoinf); },
+           py::arg("tend"), py::arg("steps"), py::arg("rhoinf") = 0.8);
 }
