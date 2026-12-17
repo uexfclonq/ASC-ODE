@@ -10,6 +10,7 @@ project:
     - file: intro.md
     - file: timestepper.md
     - file: autodiff.md
+    - file: adaptative.md
     - file: rungekutta.md
     - file: mass_spring.md
 
